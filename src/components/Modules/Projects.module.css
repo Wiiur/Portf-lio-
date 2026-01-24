@@ -1,0 +1,101 @@
+/* --- DEFINIÇÃO DA ANIMAÇÃO --- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.section {
+  min-height: 60vh;
+  padding: 3rem 1rem;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  width: 100%;
+  
+  background-color: #121212; 
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.container h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  line-height: 1.2;
+  
+  /* Adicionando cor para garantir leitura */
+  color: #FFFFFF; 
+  
+  /* ANIMAÇÃO 1: Título entra primeiro */
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.projectsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  width: 100%;
+  padding-top: 2rem;
+}
+
+/* --- ANIMAÇÃO DOS CARDS --- */
+/* Isso seleciona TODOS os filhos diretos do grid*/
+.projectsGrid > * {
+  opacity: 0; /* Começam invisíveis */
+  /* Aplicamos a animação */
+  animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* ATRASOS EM CASCATA (STAGGER) */
+
+.projectsGrid > *:nth-child(1) { animation-delay: 0.2s; }
+
+
+.projectsGrid > *:nth-child(2) { animation-delay: 0.4s; }
+
+
+.projectsGrid > *:nth-child(3) { animation-delay: 0.6s; }
+
+
+.projectsGrid > *:nth-child(4) { animation-delay: 0.8s; }
+
+/* Se tiver mais projetos, eles seguem com delay fixo ou entram juntos */
+.projectsGrid > *:nth-child(n+5) { animation-delay: 1s; }
+
+
+/* --- MEDIA QUERIES (Desktop) --- */
+@media (min-width: 768px) {
+  .section {
+    padding: 5rem 1.5rem;
+  }
+
+  .container h1 {
+    font-size: 3.5rem;
+  }
+
+  .projectsGrid {
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .projectsGrid {
+    gap: 5rem;
+  }
+}

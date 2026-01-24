@@ -1,0 +1,48 @@
+.footer {
+  background-color: #121212; 
+  border-top: 1px solid #333;
+  padding: 2rem 1.5rem;
+  width: 100%;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.copy {
+  color: #888;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.scrollTopBtn {
+  background: none;
+  border: none;
+  color: #6C5CE7;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+.scrollTopBtn:hover {
+  color: #fff;
+  background-color: rgba(108, 92, 231, 0.2);
+  transform: translateY(-2px);
+}
+
+/* --- RESPONSIVIDADE (Mobile) --- */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+}

@@ -1,0 +1,143 @@
+.section {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 1.5rem; /* Padding lateral para mobile */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  
+  /* Configuração do Background */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed; /* Efeito parallax (imagem parada ao rolar) */
+  overflow: hidden;
+}
+
+/* O Overlay agora é um elemento filho para não conflitar com o background-image inline */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 18, 18, 0.75); /* Escureci mais para destacar o texto branco */
+  backdrop-filter: blur(3px);       
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 900px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* --- ANIMAÇÕES --- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- TIPOGRAFIA --- */
+.introText {
+  display: block;
+  font-size: 1.2rem;
+  color: #c0c0c0;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  
+  /* Animação */
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+.container h1 {
+  /* CLAMP: Mínimo 2.5rem, Ideal 5% da tela, Máximo 5rem */
+  font-size: clamp(2.5rem, 5vw + 1rem, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 0.2s forwards;
+}
+
+/* A parte roxa do título */
+.highlight {
+  display: block;
+  color: #6C5CE7;
+  /* Gradiente opcional para dar um charme extra */
+  background: linear-gradient(90deg, #6C5CE7, #8e7dffb7);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.description {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: #e0e0e0;
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 0.4s forwards;
+}
+
+/* --- BOTÕES (CTA) --- */
+.ctaGroup {
+  display: flex;
+  gap: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 0.6s forwards;
+}
+
+.btnPrimary, .btnSecondary {
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  border-radius: 50px; /* Botões arredondados modernos */
+  transition: all 0.3s ease;
+}
+
+/* Botão Principal (Roxo) */
+.btnPrimary {
+  background-color: #6C5CE7;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4); /* Glow roxo */
+}
+
+.btnPrimary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(108, 92, 231, 0.6);
+  background-color: #5a4bd4;
+}
+
+/* Botão Secundário (Borda) */
+.btnSecondary {
+  background-color: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.btnSecondary:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- AJUSTES MOBILE EXTRA --- */
+@media (max-width: 600px) {
+  .ctaGroup {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+  
+  .btnPrimary, .btnSecondary {
+    width: 100%;
+  }
+}

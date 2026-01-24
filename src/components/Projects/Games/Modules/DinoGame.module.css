@@ -1,0 +1,115 @@
+.gameContainer {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gameHeader {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 1rem;
+  align-items: center;
+  color: #fff;
+}
+
+.btnExit {
+  background: transparent;
+  border: 1px solid #666;
+  color: #ccc;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* O CAMPO DE FUTEBOL */
+.field {
+  width: 100%;
+  height: 250px;
+  border-bottom: 10px solid #4a3b2a; /* Terra embaixo da grama */
+  background: linear-gradient(#87CEEB 0%, #87CEEB 60%, #4CAF50 60%, #388E3C 100%); /* Céu e Grama */
+  position: relative;
+  overflow: hidden; /* Esconde o obstáculo quando sai da tela */
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* PERSONAGEM */
+.player {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  bottom: 0;
+  left: 50px; /* Posição fixa na esquerda */
+  font-size: 40px; /* Tamanho do emoji */
+  z-index: 2;
+}
+
+/* OBSTÁCULO (CARRINHO) */
+.obstacle {
+  width: 40px;
+  height: 40px;
+  position: absolute;
+  bottom: 0;
+  left: 100%; /* Começa fora da tela na direita */
+  font-size: 30px;
+}
+
+/* TELAS DE OVERLAY (Start / Game Over) */
+.overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: rgba(0,0,0,0.7);
+  padding: 20px;
+  border-radius: 10px;
+  color: #fff;
+  z-index: 10;
+  width: 80%;
+}
+
+.gameOverText {
+    color: #ff4757;
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.btnRestart {
+    background-color: #6C5CE7;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+/* --- ANIMAÇÕES --- */
+
+/* Pulo do Jogador */
+.animateJump {
+  animation: jump 0.5s linear;
+}
+
+@keyframes jump {
+  0% { bottom: 0; }
+  30% { bottom: 100px; } /* Altura do pulo */
+  70% { bottom: 100px; } /* Fica um pouco no ar */
+  100% { bottom: 0; }
+}
+
+/* Movimento do Obstáculo */
+.animateObstacle {
+  animation: moveObstacle 1.5s infinite linear; /* 1.5s é a velocidade */
+}
+
+@keyframes moveObstacle {
+  0% { left: 100%; } /* Sai da direita */
+  100% { left: -50px; } /* Vai até sumir na esquerda */
+}

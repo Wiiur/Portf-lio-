@@ -1,0 +1,146 @@
+/* --- ANIMAÇÃO BASE --- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animação suave para a imagem flutuar */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.section {
+  min-height: 100vh;
+  padding: 4rem 1.5rem;
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  background-color: #1E1E1E; 
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Título da Seção */
+.container h2 {
+  font-size: 2.5rem; 
+  margin-bottom: 2rem;
+  color: #6C5CE7;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  position: relative;
+
+  /* ANIMAÇÃO 1: O Título chega primeiro */
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Wrapper que segura o Texto e a Imagem */
+.contentWrapper {
+  display: flex;
+  flex-direction: column-reverse; 
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Área de Texto */
+.content {
+  width: 100%;
+}
+
+.content p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #FFFFFF; /* Texto branco para contraste no fundo #1E1E1E */
+  margin-bottom: 1rem;
+  text-align: justify; 
+  
+  /* Configuração base da animação dos parágrafos */
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* TRUQUE DE MESTRE: Staggering (Cascata)
+   Cada parágrafo (p) vai aparecer com um atraso diferente.
+   Isso cria um efeito visual muito elegante.
+*/
+.content p:nth-child(1) { animation-delay: 0.2s; }
+.content p:nth-child(2) { animation-delay: 0.3s; }
+.content p:nth-child(3) { animation-delay: 0.4s; }
+.content p:nth-child(4) { animation-delay: 0.5s; }
+
+
+/* Imagem */
+.image {
+  width: 100%;
+  max-width: 400px; 
+  height: auto;
+  
+  box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
+  border-radius: 25% 10%; /* Formato orgânico inicial */
+  object-fit: cover; 
+  
+  /* Transição suave para o efeito de hover */
+  transition: all 0.5s ease-in-out;
+
+  /* ANIMAÇÃO DA IMAGEM: Aparece por último */
+  opacity: 0;
+  animation: fadeUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s forwards;
+}
+
+/* INTERAÇÃO: Quando passa o mouse na imagem
+   1. Muda a forma (border-radius)
+   2. Aumenta levemente a escala
+   3. Intensifica a sombra roxa
+*/
+.image:hover {
+  border-radius: 10% 25%; /* Inverte a forma orgânica */
+  transform: scale(1.02) rotate(1deg);
+  box-shadow: 0 15px 40px rgba(108, 92, 231, 0.4);
+}
+
+/* --- MEDIA QUERIES (Desktop) --- */
+@media (min-width: 900px) {
+  .section {
+    padding: 6rem 2rem;
+  }
+
+  .container h2 {
+    font-size: 4rem;
+    text-align: left;
+  }
+
+  .contentWrapper {
+    flex-direction: row; 
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4rem;
+  }
+
+  .content {
+    width: 55%; 
+  }
+  
+  .content p {
+    font-size: 1.1rem; 
+  }
+
+  .image {
+    width: 40%; 
+    max-width: 500px; 
+    margin-top: 0; 
+  }
+}

@@ -1,0 +1,98 @@
+/* =========================================
+   1. VARIAVEIS GLOBAIS (Design System)
+   ========================================= */
+:root {
+  /* Cores */
+  --color-bg: #121212;
+  --color-bg-secondary: #1E1E1E; /* Para diferenciar seções */
+  --color-text: #FFFFFF;
+  --color-text-secondary: #B0B0B0; /* Para parágrafos e textos de apoio */
+  --color-primary: #6C5CE7; /* roxo de destaque */
+  --color-primary-hover: #5a4bd4;
+  
+  /* Fontes */
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Sora', sans-serif;
+
+  /* Tamanhos globais */
+  --container-width: 1200px;
+}
+
+/* =========================================
+   2. RESET & BASE (A base da responsividade)
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  /* O segredo da responsividade: faz o padding contar DENTRO do tamanho */
+  box-sizing: border-box; 
+}
+
+html {
+  /* Faz a rolagem ser suave ao clicar nos links do menu */
+  scroll-behavior: smooth;
+  /* Evita rolagem lateral indesejada */
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  
+  /* Melhora a renderização da fonte em navegadores */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  
+  /* Altura de linha melhor para leitura */
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   3. TIPOGRAFIA SEMÂNTICA
+   ========================================= */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+p {
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+/* =========================================
+   4. MÍDIA RESPONSIVA (Imagens e Vídeos)
+   ========================================= */
+img, video, iframe {
+  /* Garante que imagens nunca ultrapassem a largura da tela do celular */
+  max-width: 100%;
+  height: auto;
+  display: block; /* Remove espaço branco estranho abaixo da imagem */
+}
+
+/* =========================================
+   5. ACESSIBILIDADE (Foco no teclado)
+   ========================================= */
+/* Nunca remova o outline sem dar uma alternativa visual! */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   6. ESTILIZAÇÃO DA BARRA DE ROLAGEM (Scrollbar)
+   ========================================= */
+/* Funciona em Chrome, Edge e Safari */
+::-webkit-scrollbar {
+  width: 10px;
+}
