@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/Wiiur/Portf-lio-/static/css/main.221cd7d8.css",
-    "main.js": "/Wiiur/Portf-lio-/static/js/main.c531f5dc.js",
-    "static/js/453.d23b82dd.chunk.js": "/Wiiur/Portf-lio-/static/js/453.d23b82dd.chunk.js",
-    "static/media/Backgroud_home.png": "/Wiiur/Portf-lio-/static/media/Backgroud_home.2934e9906202fc139ee2.png",
-    "static/media/img_About2.png": "/Wiiur/Portf-lio-/static/media/img_About2.ea2c61075e87035493d7.png",
-    "index.html": "/Wiiur/Portf-lio-/index.html",
-    "main.221cd7d8.css.map": "/Wiiur/Portf-lio-/static/css/main.221cd7d8.css.map",
-    "main.c531f5dc.js.map": "/Wiiur/Portf-lio-/static/js/main.c531f5dc.js.map",
-    "453.d23b82dd.chunk.js.map": "/Wiiur/Portf-lio-/static/js/453.d23b82dd.chunk.js.map"
+    "main.css": "./static/css/main.221cd7d8.css",
+    "main.js": "./static/js/main.2fe7f1f3.js",
+    "static/js/453.d23b82dd.chunk.js": "./static/js/453.d23b82dd.chunk.js",
+    "static/media/Backgroud_home.png": "./static/media/Backgroud_home.2934e9906202fc139ee2.png",
+    "static/media/img_About2.png": "./static/media/img_About2.ea2c61075e87035493d7.png",
+    "index.html": "./index.html",
+    "main.221cd7d8.css.map": "./static/css/main.221cd7d8.css.map",
+    "main.2fe7f1f3.js.map": "./static/js/main.2fe7f1f3.js.map",
+    "453.d23b82dd.chunk.js.map": "./static/js/453.d23b82dd.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.221cd7d8.css",
-    "static/js/main.c531f5dc.js"
+    "static/js/main.2fe7f1f3.js"
   ]
 }
