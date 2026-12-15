@@ -86,11 +86,12 @@ export default function MemoryGame({ onExit }) {
             <div 
               className={card === choiceOne || card === choiceTwo || card.matched ? styles.flipped : ""}
             >
-              <div className={styles.front} alt="card front">{card.src === "JS" ? "JS" : card.src === "HTML" ? "HTML" : card.src === "CSS" ? "CSS" : card.src === "Node" ? "Node" : card.src === "Git" ? "Git" : card.src}</div>
-              <div 
-                className={styles.back} 
+              <div className={styles.front} aria-hidden="true">{card.src}</div>
+              <button
+                type="button"
+                className={styles.back}
                 onClick={() => !disabled && handleChoice(card)}
-                alt="card back"
+                aria-label={card.matched || card === choiceOne || card === choiceTwo ? `Carta ${card.src}` : 'Carta virada, revelar'}
               />
             </div>
           </div>

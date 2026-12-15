@@ -1,239 +1,59 @@
-/* Header.module.css */
-
-/* --- 1. ANIMAÇÕES (KEYFRAMES) --- */
-
-/* Header descendo do topo */
-@keyframes slideDown {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-/* Links aparecendo suavemente */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* --- 2. ESTRUTURA E DESIGN DO HEADER --- */
 .header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 80px; /* Altura fixa para consistência */
-  z-index: 1000;
-  
-  /* Efeito de Vidro (Glassmorphism) */
-  background-color: rgba(18, 18, 18, 0.85); /* Fundo escuro translúcido */
-  backdrop-filter: blur(12px); /* Desfoque do fundo */
-  
-  /* Borda Inferior Sutil */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  
-  /* Sombra para destacar do conteúdo */
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-
-  /* Aplica a animação de descida */
-  animation: slideDown 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  
-  /* Centralização Vertical dos filhos */
-  display: flex;
-  align-items: center;
+  position: fixed; inset: 0 0 auto 0; z-index: 1000;
+  height: var(--header-h);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  transition: box-shadow 0.25s ease, background 0.25s ease;
 }
-
-.headerContent {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  
-  /* Layout Desktop: Logo na esquerda, Menu na direita */
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
+.scrolled { box-shadow: 0 1px 0 var(--color-line), 0 12px 32px rgba(74, 14, 24, 0.07); }
+.progress {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--color-accent); transform: scaleX(0); transform-origin: left;
 }
-
-/* --- 3. LOGO --- */
-.logoLink {
-  text-decoration: none;
-  /* Animação de entrada do logo */
-  opacity: 0;
-  animation: fadeIn 0.8s ease forwards 0.3s; /* Delay leve */
+.inner {
+  max-width: var(--container); height: 100%; margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
-
-.logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  font-family: 'Sora', sans-serif;
-  color: #fff;
-  margin: 0;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-  position: relative;
-  z-index: 2000;
+.brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; min-height: 44px; }
+.mark {
+  display: grid; place-items: center; width: 42px; height: 42px;
+  background: var(--color-wine); color: var(--color-wine-ink);
+  font-family: var(--font-display); font-weight: 800; font-size: 0.95rem;
+  border-radius: 11px; letter-spacing: 0.02em;
 }
-
-/* Efeito Glow no Hover do Logo */
-.logo:hover {
-  color: #fff;
-  text-shadow: 0 0 15px rgba(108, 92, 231, 0.8); /* Brilho Roxo */
-  transform: scale(1.02); /* Leve aumento */
+.brandText { display: flex; flex-direction: column; line-height: 1.15; font-family: var(--font-display); font-weight: 700; }
+.brandText small { font-family: var(--font-body); font-weight: 500; font-size: 0.78rem; color: var(--color-muted); }
+.nav ul { display: flex; align-items: center; gap: 0.35rem; list-style: none; }
+.nav a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0.55rem 0.9rem; border-radius: 999px;
+  text-decoration: none; font-weight: 500; color: var(--color-ink);
+  transition: background 0.2s ease, color 0.2s ease;
 }
-
-/* --- 4. NAVEGAÇÃO DESKTOP (Links) --- */
-.navMenu {
-  display: flex;
-  align-items: center;
+.nav a:hover { background: #f1e2dc; }
+.github { border: 1.5px solid var(--color-line-strong); margin-left: 0.5rem; }
+.github:hover { border-color: var(--color-wine); background: var(--color-wine); color: var(--color-wine-ink); }
+.burger {
+  display: none; width: 48px; height: 48px; border: 1.5px solid var(--color-line-strong);
+  background: var(--color-surface); border-radius: 12px; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 7px;
 }
+.burger span { display: block; width: 22px; height: 2.5px; background: var(--color-ink); border-radius: 2px; transition: transform 0.25s ease; }
+.barOpen1 { transform: translateY(4.75px) rotate(45deg); }
+.barOpen2 { transform: translateY(-4.75px) rotate(-45deg); }
 
-.navList {
-  display: flex;
-  flex-direction: row;
-  gap: 2.5rem; /* Espaço entre os links */
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.navItem {
-  /* Animação de entrada dos itens */
-  opacity: 0;
-  animation: fadeIn 0.8s ease forwards;
-}
-
-/* Efeito Cascata (um aparece depois do outro) */
-.navItem:nth-child(1) { animation-delay: 0.4s; }
-.navItem:nth-child(2) { animation-delay: 0.5s; }
-.navItem:nth-child(3) { animation-delay: 0.6s; }
-.navItem:nth-child(4) { animation-delay: 0.7s; }
-.navItem:nth-child(5) { animation-delay: 0.8s; }
-
-.navLink {
-  color: #e0e0e0;
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 500;
-  position: relative;
-  padding: 5px 0; /* Espaço para a borda não colar no texto */
-  transition: color 0.3s ease;
-}
-
-/* O Segredo da Borda Animada (Pseudo-elemento) */
-.navLink::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px; 
-  bottom: 0;
-  left: 50%; 
-  background-color: #6C5CE7; 
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Animação suave */
-  transform: translateX(-50%); /* Garante que cresça para os dois lados */
-}
-
-/* Hover nos Links */
-.navLink:hover {
-  color: #fff;
-}
-
-.navLink:hover::after {
-  width: 100%; /* Linha cresce para ocupar todo o link */
-  box-shadow: 0 0 10px rgba(108, 92, 231, 0.6);
-}
-
-/* Esconde o Hambúrguer no Desktop */
-.hamburger {
-  display: none;
-}
-
-
-/* --- 5. RESPONSIVIDADE (MOBILE) --- */
-@media (max-width: 768px) {
-  
-  /* Botão Hambúrguer visível */
-  .hamburger {
-    display: block;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    margin-left: auto;
-    position: relative;
-    z-index: 2001; 
+@media (max-width: 760px) {
+  .burger { display: flex; }
+  .nav {
+    position: fixed; top: var(--header-h); left: 0; right: 0;
+    background: var(--color-bg); border-bottom: 1px solid var(--color-line);
+    padding: 0.75rem var(--gutter) 1.25rem;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
   }
-
-  .bar {
-    display: block;
-    width: 26px;
-    height: 2px;
-    margin: 6px auto;
-    background-color: #fff;
-    transition: all 0.3s ease-in-out;
-    border-radius: 2px;
-  }
-
-  /* Animação do X */
-  .hamburgerOpen .bar:nth-child(2) { opacity: 0; }
-  .hamburgerOpen .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-  .hamburgerOpen .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-  /* MENU MOBILE */
-  .navMenu {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    width: 100vw;
-    height: 100vh;
-    background-color: #121212;
-    
-    transform: translateY(-100%);
-    opacity: 0;
-    transition: transform 0.4s ease, opacity 0.4s ease;
-    
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    z-index: 1500;
-  }
-
-  .navOpen {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  .navList {
-    flex-direction: column;
-    gap: 3rem;
-    text-align: center;
-  }
-
-  .navLink {
-    font-size: 2rem;
-  }
-
-  /* Remove o sublinhado animado no mobile */
-  .navLink::after {
-    display: none;
-  }
-}
-/* Mostra normalmente no desktop */
-.desktopOnly {
-    display: block;
-}
-
-/* Esconde em telas menores */
-@media (max-width: 1024px) {
-    .desktopOnly {
-        display: none !important;
-    }
+  .navOpen { opacity: 1; visibility: visible; transform: none; }
+  .nav ul { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+  .nav a { width: 100%; padding: 0.8rem 1rem; font-size: 1.05rem; }
+  .github { margin-left: 0; justify-content: center; }
 }

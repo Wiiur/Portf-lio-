@@ -1,0 +1,4 @@
+.wrap { margin-bottom: clamp(2rem, 5vw, 3.25rem); }
+.title { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 800; }
+.rule { display: block; width: 72px; height: 4px; border-radius: 2px; background: var(--color-accent); margin-top: 1rem; }
+.lead { margin-top: 1.1rem; max-width: 62ch; color: var(--color-muted); font-size: 1.06rem; }

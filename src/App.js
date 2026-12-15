@@ -1,31 +1,32 @@
-import React from 'react';
-import './App.css';
-
-// Importação dos Componentes
+import { useRef } from 'react';
 import Header from './components/Header';
-import Home from './components/Home';
+import Hero from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
-import Contact from './components/Contact'; // Você vai precisar criar este
-import Footer from './components/Footer';   // Você vai precisar criar este
-import Games from './components/Games';     // Importa o novo componente Games
+import Skills from './components/Skills';
+import Lab from './components/Lab';
+import Contact from './components/Contact';
+import Footer from './components/Footer';
+import useReveal from './hooks/useReveal';
+import useMagnetic from './hooks/useMagnetic';
 
 function App() {
-  return (
-    <div className="App">
-      {/* O Header fica fora do conteúdo principal */}
-      <Header />
+  const rootRef = useRef(null);
+  useReveal(rootRef);
+  useMagnetic(rootRef);
 
-      {/* A tag <main> envolve todo o conteúdo 'miolo' do site */}
-      <main>
-        <Home />
+  return (
+    <div ref={rootRef}>
+      <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
+      <Header />
+      <main id="conteudo">
+        <Hero />
         <About />
         <Projects />
-        <Games />
+        <Skills />
+        <Lab />
         <Contact />
       </main>
-
-      {/* O Footer fecha a página */}
       <Footer />
     </div>
   );

@@ -1,60 +1,63 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import styles from './Modules/Header.module.css';
+import { navLinks, profile } from '../data/portfolio';
 
 function Header() {
-  const [isActive, setIsActive] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const toggleMenu = () => {
-    setIsActive(!isActive);
-  };
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const closeMenu = () => {
-    setIsActive(false);
-  };
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [open ]);
+
+  const close = () => setOpen(false);
 
   return (
-    <header className={styles.header}>
-      <div className={styles.headerContent}>
-        
-        {/* LOGO */}
-        <a href="#home" className={styles.logoLink} onClick={closeMenu}>
-          <h1 className={styles.logo}>PORTFOLIO</h1>
+    <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
+      <div className={styles.progress} data-progress aria-hidden="true" />
+      <div className={styles.inner}>
+        <a href="#inicio" className={styles.brand} onClick={close} aria-label="Willian Rafael — voltar ao início">
+          <span className={styles.mark} aria-hidden="true">WR</span>
+          <span className={styles.brandText}>
+            Willian Rafael
+            <small>Front-End</small>
+          </span>
         </a>
 
-        {/* BOTÃO HAMBÚRGUER (Só aparece no Mobile) */}
-        {/* Note: Adicionei position relative inline para garantir o clique em alguns navegadores */}
-        <button 
-          className={`${styles.hamburger} ${isActive ? styles.hamburgerOpen : ''}`} 
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
-          style={{ position: 'relative', zIndex: 2000 }} 
+        <button
+          type="button"
+          className={styles.burger}
+          aria-expanded={open}
+          aria-controls="menu-principal"
+          aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+          onClick={() => setOpen((v) => !v)}
         >
-          <span className={styles.bar}></span>
-          <span className={styles.bar}></span>
-          <span className={styles.bar}></span>
+          <span className={open ? styles.barOpen1 : ''} />
+          <span className={open ? styles.barOpen2 : ''} />
         </button>
 
-        {/* MENU DE NAVEGAÇÃO */}
-        <nav className={`${styles.navMenu} ${isActive ? styles.navOpen : ''}`}>
-          <ul className={styles.navList}>
-            <li className={styles.navItem}>
-              <a href="#home" className={styles.navLink} onClick={closeMenu}>Home</a>
-            </li>
-            <li className={styles.navItem}>
-              <a href="#about" className={styles.navLink} onClick={closeMenu}>About</a>
-            </li>
-            <li className={styles.navItem}>
-              <a href="#projects" className={styles.navLink} onClick={closeMenu}>Projects</a>
-            </li>
-            <li className={`${styles.navItem} ${styles.desktopOnly}`}> 
-              <a href="#games" className={styles.navLink} onClick={closeMenu}>Games</a>
-            </li>
-            <li className={styles.navItem}>
-              <a href="#contact" className={styles.navLink} onClick={closeMenu}>Contact</a>
+        <nav id="menu-principal" className={`${styles.nav} ${open ? styles.navOpen : ''}`} aria-label="Navegação principal">
+          <ul>
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} onClick={close}>{link.label}</a>
+              </li>
+            ))}
+            <li>
+              <a className={styles.github} href={profile.github} target="_blank" rel="noopener noreferrer" onClick={close}>
+                GitHub
+              </a>
             </li>
           </ul>
         </nav>
-
       </div>
     </header>
   );

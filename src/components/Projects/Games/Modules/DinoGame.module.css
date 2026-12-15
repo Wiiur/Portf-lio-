@@ -17,8 +17,8 @@
 
 .btnExit {
   background: transparent;
-  border: 1px solid #666;
-  color: #ccc;
+  border: 1.5px solid var(--color-line-strong);
+  color: var(--color-ink);
   padding: 5px 10px;
   border-radius: 4px;
   cursor: pointer;
@@ -28,8 +28,8 @@
 .field {
   width: 100%;
   height: 250px;
-  border-bottom: 10px solid #4a3b2a; /* Terra embaixo da grama */
-  background: linear-gradient(#87CEEB 0%, #87CEEB 60%, #4CAF50 60%, #388E3C 100%); /* Céu e Grama */
+  border-bottom: 10px solid #33161b; /* Terra embaixo do solo */
+  background: linear-gradient(#e9cdbd 0%, #e9cdbd 60%, #6b2432 60%, #4a0e18 100%); /* Céu e solo */
   position: relative;
   overflow: hidden; /* Esconde o obstáculo quando sai da tela */
   border-radius: 8px;
@@ -74,13 +74,13 @@
 }
 
 .gameOverText {
-    color: #ff4757;
+    color: #a63a4a;
     font-size: 2rem;
     margin-bottom: 10px;
 }
 
 .btnRestart {
-    background-color: #6C5CE7;
+    background-color: #4a0e18;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -113,3 +113,5 @@
   0% { left: 100%; } /* Sai da direita */
   100% { left: -50px; } /* Vai até sumir na esquerda */
 }
+/* Ajustes 2026-12-15: alvos de 44px */
+.btnRestart, .btnExit { min-height: 44px; }
